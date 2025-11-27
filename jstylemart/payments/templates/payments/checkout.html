@@ -1,0 +1,41 @@
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+document.getElementById("checkout-btn").onclick = function () {
+
+    fetch("/payments/create-order/", {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": document.querySelector('[name=csrfmiddlewaretoken]').value,
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: "amount=1299"
+    })
+    .then(response => response.json())
+    .then(data => {
+
+        var options = {
+            "key": data.key,   // ✅ THIS WAS MISSING
+            "amount": data.amount,
+            "currency": "INR",
+            "order_id": data.order_id,
+            "name": "J Style Mart",
+            "description": "Product Payment",
+            "handler": function (response) {
+                alert("✅ Payment Successful");
+                document.body.style.overflow = "auto";   // ✅ SCROLL FIX
+                window.location.href = "/payments/success/";
+            },
+            "modal": {
+                "ondismiss": function () {
+                    document.body.style.overflow = "auto";   // ✅ SCROLL FIX
+                }
+            }
+        };
+
+        document.body.style.overflow = "hidden";  // ✅ LOCK SCROLL ONLY DURING PAYMENT
+        var rzp1 = new Razorpay(options);
+        rzp1.open();
+    });
+};
+</script>

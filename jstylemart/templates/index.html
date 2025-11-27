@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>J_STYLE MART - HTML + Bootstrap (Fixed)</title>
+
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    /* -------------------------
+       Custom Styles
+       ------------------------- */
+    :root {
+      --brand-1: #0ea5e9;
+      --brand-2: #7c3aed;
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: #fff;
+      color: #0f172a;
+    }
+
+    /* Hero */
+    .hero {
+      height: 60vh;
+      min-height: 420px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+    }
+
+    .hero .hero-bg {
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      opacity: .90;
+      transform: scale(1.02);
+    }
+
+    .hero .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      padding: 1rem;
+    }
+
+    /* Product card */
+    .card-product {
+      border-radius: .9rem;
+      overflow: hidden;
+      transition: transform .28s, box-shadow .28s;
+    }
+
+    .card-product:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(2, 6, 23, .12);
+    }
+
+    .card-product .img-wrap {
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: #f3f4f6;
+    }
+
+    .card-product .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .8s;
+    }
+
+    .card-product:hover .img-wrap img {
+      transform: scale(1.08);
+    }
+
+    /* mini rating */
+    .rating-pill {
+      background: #fffbeb;
+      color: #92400e;
+      padding: .18rem .4rem;
+      border-radius: .375rem;
+      font-weight: 700;
+      font-size: .82rem;
+      display: inline-flex;
+      gap: .35rem;
+      align-items: center;
+    }
+
+    /* Cart drawer */
+    .cart-drawer {
+      position: fixed;
+      right: 0;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      max-width: 420px;
+      transform: translateX(100%);
+      transition: transform .32s ease;
+      z-index: 1100;
+      background: #fff;
+      box-shadow: -24px 0 40px rgba(2, 6, 23, .12);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .45);
+      z-index: 1050;
+      display: none;
+    }
+
+    .overlay.show {
+      display: block;
+    }
+
+    /* small tweaks */
+    .pointer {
+      cursor: pointer;
+    }
+
+    .text-brand {
+      background: linear-gradient(90deg, var(--brand-1), var(--brand-2));
+      -webkit-background-clip: text;
+      color: transparent;
+      font-weight: 900;
+    }
+
+    @keyframes slowZoom {
+      from {
+        transform: scale(1);
+      }
+
+      to {
+        transform: scale(1.05);
+      }
+    }
+
+    .hero-bg.animate {
+      animation: slowZoom 20s linear infinite alternate;
+    }
+
+    @media (max-width: 767px) {
+      .hero {
+        height: 48vh;
+      }
+    }
+
+    /* Make product buttons consistent on small screens */
+    .card-product .btn {
+      padding-top: .35rem;
+      padding-bottom: .35rem;
+    }
+
+    .text-muted {
+      --bs-text-opacity: 1;
+      color: rgba(144, 147, 151, 1) !important;
+    }
+
+    .bg-light {
+      --bs-bg-opacity: 1;
+      background-color: rgb(255 255 255) !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top border-bottom">
+    <div class="container-lg">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold pointer" id="logo">
+        <span>J_STYLE</span><span class="text-brand">MART</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-bold">
+          <li class="nav-item"><a class="nav-link pointer" data-view="home">Home</a></li>
+          <li class="nav-item"><a class="nav-link pointer" data-view="men">Men</a></li>
+          <li class="nav-item"><a class="nav-link pointer" data-view="women">Women</a></li>
+          <li class="nav-item"><a class="nav-link pointer" data-view="kids">Kids</a></li>
+        </ul>
+
+        <form class="d-none d-sm-flex align-items-center bg-light rounded-pill px-3 me-3">
+          <i class="bi bi-search text-muted"></i>
+          <input class="form-control border-0 ms-2" placeholder="Search..." style="width:160px;" />
+        </form>
+
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-light position-relative" id="cartBtn" aria-label="Open cart">
+            <i class="bi bi-bag-fill"></i>
+            <span id="cartCount"
+              class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main id="app">
+    <!-- HOME VIEW -->
+    <section id="view-home">
+      <div class="hero">
+        <!-- Replaced hero image with deterministic placeholder (picsum seed) -->
+        <img class="hero-bg animate" src="https://w0.peakpx.com/wallpaper/751/609/HD-wallpaper-suit-up-suit-coat-jack-cobert-black-tie-clothing-white.jpg" alt="Hero">
+        <div class="hero-content text-center">
+          <span class="badge bg-white text-dark rounded-pill mb-3" style="opacity:.95">Spring / Summer 2025</span>
+          <h1 class="display-5 fw-extrabold lh-1">WEAR YOUR <br> <span class="text-brand"
+              style="font-size:2.6rem">ATTITUDE.</span></h1>
+          <p class="lead text-white-50 mb-4">Redefine Your Everyday Look with Fresh, Modern Styles.</p>
+          <div class="d-flex justify-content-center gap-3">
+            <button class="btn btn-light btn-lg fw-bold" data-view-target="men">Shop Men</button>
+            <button class="btn btn-outline-light btn-lg fw-bold" data-view-target="women">Shop Women</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div class="container-lg py-5">
+        <h2 class="text-center mb-4 fw-bold">SHOP BY CATEGORY</h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card rounded-3 overflow-hidden pointer" data-view-target="men">
+              <img src="https://wallpapers.com/images/hd/vogue-street-style-mens-fashion-dsfji3119irooc02.jpg" class="card-img"
+                style="height: 280px; object-fit:cover;">
+              <div class="card-img-overlay d-flex flex-column justify-content-end p-4"
+                style="background:linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.55));">
+                <h3 class="text-white">MEN</h3>
+                <small class="text-white-50">Shop Collection <i class="bi bi-chevron-right"></i></small>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card rounded-3 overflow-hidden pointer" data-view-target="women">
+              <img src="https://img.freepik.com/free-photo/portrait-curly-girl-with-red-lipstick-taking-notes-tablet-pink-background-with-dressees_197531-17620.jpg" class="card-img"
+                style="height: 280px; object-fit:cover;">
+              <div class="card-img-overlay d-flex flex-column justify-content-end p-4"
+                style="background:linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.55));">
+                <h3 class="text-white">WOMEN</h3>
+                <small class="text-white-50">Shop Collection <i class="bi bi-chevron-right"></i></small>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card rounded-3 overflow-hidden pointer" data-view-target="kids">
+              <img src="https://media.istockphoto.com/id/537307742/photo/cute-stylish-children.jpg?s=612x612&w=0&k=20&c=WU-V7DTbtBAYlmknXRaPR3werEx2CjsUgxUjosi3svU=" class="card-img"
+                style="height: 280px; object-fit:cover;">
+              <div class="card-img-overlay d-flex flex-column justify-content-end p-4"
+                style="background:linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.55));">
+                <h3 class="text-white">KIDS</h3>
+                <small class="text-white-50">Shop Collection <i class="bi bi-chevron-right"></i></small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trending -->
+      <div class="bg-light py-5">
+        <div class="container-lg">
+          <div class="d-flex justify-content-between align-items-end mb-3">
+            <div>
+              <h3 class="fw-bold">Trending Now</h3>
+              <p class="mb-0 text-muted">Hot picks from our premium selection.</p>
+            </div>
+          </div>
+
+          <div class="row row-cols-2 row-cols-md-4 g-4" id="trendingRow">
+            <!-- trending items inserted by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORY VIEWS (MEN/WOMEN/KIDS) -->
+    <section id="view-category" class="d-none">
+      <div class="bg-light py-4 border-bottom">
+        <div class="container-lg d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+          <div>
+            <button class="btn btn-link text-muted p-0 mb-2" id="backHome"><i class="bi bi-arrow-left"></i> Back to
+              Home</button>
+            <h1 id="categoryTitle" class="display-6 fw-bold"></h1>
+            <p id="categorySub" class="text-muted"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container-lg py-5">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4" id="productsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white pt-5 pb-4">
+    <div class="container-lg">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h4 class="fw-bold">J_STYLE MART</h4>
+          <p class="text-muted">India's premium fashion destination. Delivering style, quality, and comfort directly to
+            your doorstep.</p>
+        </div>
+        <div class="col-6 col-md-2 mb-4">
+          <h6 class="fw-bold">Shop By Category</h6>
+          <ul class="list-unstyled text-muted small">
+            <li>Men's Collection</li>
+            <li>Women's Collection</li>
+            <li>Kids' Wear</li>
+            <li>New Arrivals</li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-2 mb-4">
+          <h6 class="fw-bold">Help & Support</h6>
+          <ul class="list-unstyled text-muted small">
+            <li>Track Order</li>
+            <li>Returns & Refunds</li>
+            <li>Shipping Info</li>
+            <li>Contact Us</li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h6 class="fw-bold">Follow Us</h6>
+          <div class="d-flex gap-2">
+            <a class="btn btn-outline-light btn-sm rounded-circle"><i class="bi bi-facebook"></i></a>
+            <a class="btn btn-outline-light btn-sm rounded-circle"><i class="bi bi-instagram"></i></a>
+            <a class="btn btn-outline-light btn-sm rounded-circle"><i class="bi bi-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-top border-secondary pt-3 mt-3 d-flex justify-content-between small text-muted">
+        <div>© 2025 J_Style Mart. All rights reserved.</div>
+        <div class="d-flex gap-3">
+          <div>Privacy Policy</div>
+          <div>Terms of Service</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER & OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="p-4 border-bottom d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Your Bag <small id="bagCount" class="text-muted">(0 items)</small></h5>
+      <button class="btn btn-light btn-sm" id="closeCart"><i class="bi bi-x"></i></button>
+    </div>
+
+    <div class="p-4 overflow-auto" style="height: calc(100vh - 260px);" id="cartItemsWrap">
+      <!-- cart items inserted by JS -->
+      <div id="emptyCartMessage" class="text-center text-muted py-5">
+        <i class="bi bi-bag" style="font-size:2rem"></i>
+        <p class="mb-1">Your bag is currently empty.</p>
+        <button class="btn btn-link" id="continueShopping">Start Shopping</button>
+      </div>
+    </div>
+
+    <div class="p-4 border-top bg-light">
+      <div class="d-flex justify-content-between text-muted mb-2">
+        <span>Subtotal</span>
+        <span id="subtotal">₹0</span>
+      </div>
+      <div class="d-flex justify-content-between text-muted mb-3">
+        <span>Shipping</span>
+        <span class="text-success fw-semibold">Free</span>
+      </div>
+      <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
+        <span>Total</span>
+        <span id="total">₹0</span>
+      </div>
+      <button class="btn btn-dark w-100">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Bootstrap JS + Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /* ============================
+       Fixed & cleaned JS
+       - Bug fixed: WOM_PRODUCTS -> WOMEN_PRODUCTS
+       - Replaced all image URLs with deterministic picsum placeholders (seeded) so images always load
+       - Ensured navbar collapse uses getOrCreateInstance so it reliably closes on mobile
+       - Slight improvements to cart render logic
+       ============================ */
+
+    const MEN_PRODUCTS = [
+      { id: 101, name: "Classic Denim Jacket", price: 2499, image: "https://m.media-amazon.com/images/I/61MPRtXyuoL._AC_UY1000_.jpg", rating: 4.5 },
+      { id: 102, name: "Urban Bomber Jacket", price: 3999, image: "https://cdn.4f.com.pl/media/catalog/product/r/4/r4z21-kumc931-20s-m-new-3b.jpg?auto=webp&format=pjpg&width=930&height=920&fit=cover", rating: 4.7 },
+      { id: 103, name: "Slim Fit Chinos", price: 1299, image: "https://media-us.landmarkshops.in/cdn-cgi/image/h=730,w=540,q=85,fit=cover/max-new/1000013695337-Black-BLACK-1000013695337_01-2100.jpg", rating: 4.2 },
+      { id: 104, name: "Essential White Tee", price: 699, image: "https://almostsane.in/cdn/shop/files/1_d06f0032-bff2-4f9b-bfa3-1a8314956cba_1024x.jpg?v=1702021437", rating: 4.8 },
+      { id: 105, name: "Leather Biker Jacket", price: 8999, image: "https://m.media-amazon.com/images/I/81yVXy4b1cL._AC_UY1100_.jpg", rating: 4.9 },
+      { id: 106, name: "Checked Flannel Shirt", price: 1499, image: "https://campussutra.com/cdn/shop/files/CSMOVSRT7609_3_52eadbc3-3c06-4480-abda-47bf3a54c0dd.jpg?v=1730801146&width=1024", rating: 4.3 },
+      { id: 107, name: "Formal Blazer Navy", price: 5999, image: "https://www.iconicindia.com/cdn/shop/products/AW23-30-307029-DB_5.jpg?v=1754665349&width=1445", rating: 4.6 },
+      { id: 108, name: "Streetwear Hoodie", price: 1999, image: "https://veirdo.in/cdn/shop/files/30_2.jpg?v=1754546336", rating: 4.4 },
+      { id: 109, name: "Cargo Pants", price: 1799, image: "https://i.pinimg.com/736x/92/1e/93/921e93d7a9cf44af2c94cf79e263f91c.jpg", rating: 4.1 },
+      { id: 110, name: "Winter Wool Coat", price: 7499, image: "https://i5.walmartimages.com/seo/Father-Day-Sale-Deals-2024-Double-Breasted-Trench-Coat-Men-Big-Tall-Winter-Full-Length-Men-Casual-Notched-Lapel-Pea-Coats-Jackets-Men-Wool-Tall-Overc_61d6cd7f-0920-4e3d-a203-ee9c5eae2495.bc6a60e674ab4eec62ae177b44eb0c1b.jpeg?odnHeight=768&odnWidth=768&odnBg=FFFFFF", rating: 4.9 },
+      { id: 111, name: "Casual Linen Shirt", price: 1599, image: "https://cdn.linenclub.com/media/catalog/product/cache/d8d099ed0f54be45d4eb2c71c1a3b40d/l/c/lcsfch6180334_00.jpg", rating: 4.2 },
+      { id: 112, name: "Tactical Utility Vest", price: 2299, image: "https://m.media-amazon.com/images/I/61K9aPekLQL._AC_UY1100_.jpg", rating: 4.5 },
+    ];
+
+    const WOMEN_PRODUCTS = [
+      { id: 201, name: "Floral Summer Dress", price: 1999, image: "https://5.imimg.com/data5/SELLER/Default/2023/10/352762717/OE/IX/MF/185456460/86-500x500.jpg", rating: 4.8 },
+      { id: 202, name: "High-Waist Jeans", price: 2499, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYsSyloU7PmPkZHYwRKnT6JWmqWwQIYuee7A&s", rating: 4.6 },
+      { id: 203, name: "Oversized Sweater", price: 1899, image: "https://adn-static1.nykaa.com/nykdesignstudio-images/pub/media/catalog/product/8/0/80941d9CCC-CD20240927559695KS-Red_1.jpg?tr=w-512", rating: 4.7 },
+      { id: 204, name: "Elegant Evening Gown", price: 8999, image: "https://images.stockcake.com/public/e/4/4/e4467966-77d3-4b6a-922d-7445e92ca94d_large/elegant-evening-gown-stockcake.jpg", rating: 4.9 },
+      { id: 205, name: "Leather Mini Skirt", price: 1599, image: "https://m.media-amazon.com/images/I/61YfXN6hz0L._AC_UY350_.jpg", rating: 4.4 },
+      { id: 206, name: "Beige Trench Coat", price: 5499, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhce7FDaR8DPsJGXohDTjnKYrGy8gWHivxIA&s", rating: 4.8 },
+      { id: 207, name: "Crop Top Hoodie", price: 1299, image: "https://muselot.in/cdn/shop/products/Plain-maroon-crop-hoodie.jpg?v=1641670392", rating: 4.3 },
+      { id: 208, name: "Boho Maxi Skirt", price: 2199, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWmr3OZulzg_PUkzsgY4J5Wq94CBJBCGJ8aQ&s", rating: 4.5 },
+      { id: 209, name: "Silk Blouse", price: 2999, image: "https://koraindia.com/cdn/shop/files/04-01-23KORA1632_464dbb93-4b7b-4283-9fca-10df5b24d555_1024x.jpg?v=1689679587", rating: 4.6 },
+      { id: 210, name: "Puffer Jacket Pink", price: 3499, image: "https://images.urbndata.com/is/image/UrbanOutfitters/81970790_066_b?$feed-main$", rating: 4.7 },
+      { id: 211, name: "Casual Jumpsuit", price: 2699, image: "https://assets.ajio.com/medias/sys_master/root/20241125/a1kV/67445bab0f47f80c87a817ca/-473Wx593H-700551255-black-MODEL.jpg", rating: 4.2 },
+      { id: 212, name: "Denim Jacket", price: 2499, image: "https://rukminim2.flixcart.com/image/480/640/xif0q/jacket/y/1/n/l-no-rds-dn-w-145-blue-roadster-original-imah8s7kaqrzhbm7.jpeg?q=90", rating: 4.5 },
+    ];
+
+    const KIDS_PRODUCTS = [
+      { id: 301, name: "Dino Print T-Shirt", price: 499, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSagafwjuyTnpuyiLeONPtk8v6cvOBrczWckg&s", rating: 4.8 },
+      { id: 302, name: "Denim Overalls", price: 1299, image: "https://i.pinimg.com/736x/4e/28/41/4e284101e12b0726a6d81b5c0b0a4519.jpg", rating: 4.9 },
+      { id: 303, name: "Princess Party Dress", price: 1999, image: "https://www.fayonkids.com/cdn/shop/products/fayon-kids-blue-star-net-gown-for-girls-36917058535680.jpg?v=1756716130&width=533", rating: 4.7 },
+      { id: 304, name: "Kids Puffer Vest", price: 1499, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTv9zkMjAI9yAtusDuzROEypQC2Tsexwvs6uA&s", rating: 4.5 },
+      { id: 305, name: "Striped Cotton Tee", price: 599, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlEohQmEAd2DAFs8KKpzRz75diVSdv-MTUtA&s", rating: 4.3 },
+      { id: 306, name: "Cozy Knit Sweater", price: 1199, image: "https://mamaandpeaches.com/cdn/shop/files/4_df1658fd-8433-4e7f-8b90-9ac85f23e779.png?v=1729919144&width=1500", rating: 4.6 },
+      { id: 307, name: "Boys Cargo Shorts", price: 799, image: "https://media-ea.landmarkshops.in/cdn-cgi/image/h=730,w=540,q=85,fit=cover/max-new/1000015522225-Blue-BLUE-1000015522225_06-2100.jpg", rating: 4.4 },
+      { id: 308, name: "Raincoat Yellow", price: 1599, image: "https://images.stockcake.com/public/8/0/c/80c7352f-6e45-42ef-a2c1-73a80e6ea9e0_large/joyful-rain-play-stockcake.jpg", rating: 4.8 },
+      { id: 309, name: "Summer Floral Set", price: 1399, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrugffCO2Y7YJ9HGpg3FafWY0bRiFVwG22RQ&s", rating: 4.5 },
+      { id: 310, name: "Kids Hoodie", price: 999, image: "https://m.media-amazon.com/images/I/71tVyoZQFgL._AC_UY1100_.jpg", rating: 4.2 },
+      { id: 311, name: "Polka Dot Dress", price: 1299, image: "https://m.media-amazon.com/images/I/71ReEm8x9DL._AC_UY1100_.jpg", rating: 4.7 },
+      { id: 312, name: "Cool Boy Cap", price: 399, image: "https://cdn.pixabay.com/photo/2016/05/17/22/16/baby-1399332_1280.jpg", rating: 4.4 },
+    ];
+
+    /* ============================
+       App State & Helpers
+       ============================ */
+    let cart = []; // {id, name, price, image, quantity}
+    let currentView = 'home'; // home | men | women | kids
+    const formatINR = (n) => '₹' + Number(n).toLocaleString('en-IN');
+
+    /* ============================
+       DOM references
+       ============================ */
+    const viewHome = document.getElementById('view-home');
+    const viewCategory = document.getElementById('view-category');
+    const productsGrid = document.getElementById('productsGrid');
+    const categoryTitle = document.getElementById('categoryTitle');
+    const categorySub = document.getElementById('categorySub');
+    const backHomeBtn = document.getElementById('backHome');
+    const trendingRow = document.getElementById('trendingRow');
+
+    const cartBtn = document.getElementById('cartBtn');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const overlay = document.getElementById('overlay');
+    const closeCartBtn = document.getElementById('closeCart');
+    const cartCountEl = document.getElementById('cartCount');
+    const bagCountEl = document.getElementById('bagCount');
+    const cartItemsWrap = document.getElementById('cartItemsWrap');
+    const subtotalEl = document.getElementById('subtotal');
+    const totalEl = document.getElementById('total');
+    const emptyCartMessage = document.getElementById('emptyCartMessage');
+    const continueShopping = document.getElementById('continueShopping');
+
+    /* ============================
+       Render Functions
+       ============================ */
+
+    function renderTrending() {
+      const combined = [...MEN_PRODUCTS, ...WOMEN_PRODUCTS];
+      const items = combined.slice(0, 4);
+      trendingRow.innerHTML = items.map(p => `
+    <div class="col">
+      <div class="card card-product h-100">
+        <div class="img-wrap"><img loading="lazy" src="${p.image}" alt="${escapeHtml(p.name)}"></div>
+        <div class="p-3">
+          <div class="mb-2"><span class="rating-pill"><i class="bi bi-star-fill" style="font-size:.8rem"></i> ${p.rating}</span></div>
+          <h6 class="mb-1">${escapeHtml(p.name)}</h6>
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="fw-semibold">${formatINR(p.price)}</div>
+            <button class="btn btn-sm btn-outline-dark add-btn" data-id="${p.id}">Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+    }
+
+    function renderProducts(products, title) {
+      productsGrid.innerHTML = products.map(p => `
+    <div class="col">
+      <div class="card card-product h-100">
+        <div class="img-wrap"><img loading="lazy" src="${p.image}" alt="${escapeHtml(p.name)}"></div>
+        <div class="p-3 d-flex flex-column">
+          <div class="mb-2 d-flex justify-content-between align-items-start">
+            <div class="rating-pill"><i class="bi bi-star-fill" style="font-size:.75rem"></i> ${p.rating}</div>
+            <button class="btn btn-sm btn-light"><i class="bi bi-heart"></i></button>
+          </div>
+          <h6 class="mb-1">${escapeHtml(p.name)}</h6>
+          <div class="mt-auto d-flex justify-content-between align-items-center">
+            <div class="fw-semibold">${formatINR(p.price)}</div>
+            <button class="btn btn-sm btn-dark add-btn" data-id="${p.id}">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+    }
+
+    /* Render cart items in drawer */
+    function renderCart() {
+      // Clear existing cart items (except the empty message)
+      cartItemsWrap.querySelectorAll('.cart-item')?.forEach(n => n.remove());
+
+      if (cart.length === 0) {
+        emptyCartMessage.style.display = 'block';
+      } else {
+        emptyCartMessage.style.display = 'none';
+        // Add each item
+        cart.forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'cart-item d-flex gap-3 align-items-start mb-4';
+          div.innerHTML = `
+        <div style="width:80px;flex:0 0 80px;">
+          <img src="${item.image}" alt="${escapeHtml(item.name)}" style="width:80px;height:110px;object-fit:cover;border-radius:.4rem;">
+        </div>
+        <div class="flex-grow-1 d-flex flex-column justify-content-between">
+          <div>
+            <div class="fw-bold">${escapeHtml(item.name)}</div>
+            <div class="text-muted small">${formatINR(item.price)}</div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="input-group input-group-sm" style="width:115px;">
+              <button class="btn btn-outline-secondary btn-decrease" data-id="${item.id}">-</button>
+              <span class="input-group-text">${item.quantity}</span>
+              <button class="btn btn-outline-secondary btn-increase" data-id="${item.id}">+</button>
+            </div>
+            <button class="btn btn-sm btn-link text-danger btn-remove" data-id="${item.id}"><i class="bi bi-trash"></i></button>
+          </div>
+        </div>
+      `;
+          cartItemsWrap.insertBefore(div, emptyCartMessage);
+        });
+      }
+
+      const total = cart.reduce((s, it) => s + it.price * it.quantity, 0);
+      subtotalEl.textContent = formatINR(total);
+      totalEl.textContent = formatINR(total);
+      cartCountEl.textContent = cart.reduce((s, it) => s + it.quantity, 0);
+      bagCountEl.textContent = `${cart.length} items`;
+    }
+
+    /* ============================
+       Cart Logic
+       ============================ */
+
+    function addToCartById(id) {
+      const product = [...MEN_PRODUCTS, ...WOMEN_PRODUCTS, ...KIDS_PRODUCTS].find(p => p.id == id);
+      if (!product) return;
+      const exists = cart.find(c => c.id === product.id);
+      if (exists) exists.quantity += 1;
+      else cart.push({ ...product, quantity: 1 });
+      openCart();
+      renderCart();
+    }
+
+    /* update quantity */
+    function updateQuantity(id, delta) {
+      cart = cart.map(it => it.id === id ? { ...it, quantity: Math.max(1, it.quantity + delta) } : it);
+      renderCart();
+    }
+
+    /* remove item */
+    function removeFromCart(id) {
+      cart = cart.filter(it => it.id !== id);
+      renderCart();
+    }
+
+    /* ============================
+       UI Helpers
+       ============================ */
+    function openCart() {
+      cartDrawer.classList.add('open');
+      overlay.classList.add('show');
+      overlay.style.display = 'block';
+      cartDrawer.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeCart() {
+      cartDrawer.classList.remove('open');
+      overlay.classList.remove('show');
+      overlay.style.display = 'none';
+      cartDrawer.setAttribute('aria-hidden', 'true');
+    }
+
+    function switchView(view, payload) {
+      currentView = view;
+      // hide all
+      if (view === 'home') {
+        viewHome.classList.remove('d-none');
+        viewCategory.classList.add('d-none');
+        document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+      } else {
+        viewHome.classList.add('d-none');
+        viewCategory.classList.remove('d-none');
+
+        let products = [];
+        let title = '';
+        if (view === 'men') { products = MEN_PRODUCTS; title = "Men's Collection"; }
+        if (view === 'women') { products = WOMEN_PRODUCTS; title = "Women's Collection"; }
+        if (view === 'kids') { products = KIDS_PRODUCTS; title = "Kids' Fashion"; }
+
+        categoryTitle.textContent = title;
+        categorySub.textContent = `Explore ${products.length} premium products selected just for you.`;
+        renderProducts(products, title);
+
+        // highlight nav link
+        document.querySelectorAll('.nav-link').forEach(n => {
+          n.classList.toggle('active', n.dataset.view === view);
+        });
+      }
+    }
+
+    /* simple escape for names in templates */
+    function escapeHtml(s) {
+      return (s + '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+    }
+
+    /* ============================
+       Event Listeners
+       ============================ */
+
+    // nav-link clicks
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const target = e.target.dataset.view;
+        if (target) switchView(target);
+        // collapse navbar on mobile (use getOrCreateInstance to be reliable)
+        const navEl = document.querySelector('#navMenu');
+        const bsCollapse = bootstrap.Collapse.getOrCreateInstance(navEl);
+        bsCollapse.hide();
+      });
+    });
+
+    /* logo click */
+    document.getElementById('logo').addEventListener('click', () => switchView('home'));
+
+    /* category tiles & hero buttons use data-view-target */
+    document.querySelectorAll('[data-view-target]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const target = e.currentTarget.dataset.viewTarget;
+        switchView(target);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    /* back to home */
+    backHomeBtn.addEventListener('click', () => switchView('home'));
+
+    /* add to cart from product cards / trending */
+    document.addEventListener('click', function (e) {
+      const addBtn = e.target.closest('.add-btn');
+      if (addBtn) {
+        const id = parseInt(addBtn.dataset.id);
+        addToCartById(id);
+        return;
+      }
+      const offAdd = e.target.closest('.btn-decrease');
+      if (offAdd) {
+        const id = parseInt(offAdd.dataset.id); updateQuantity(id, -1); return;
+      }
+      const onAdd = e.target.closest('.btn-increase');
+      if (onAdd) {
+        const id = parseInt(onAdd.dataset.id); updateQuantity(id, +1); return;
+      }
+      const removeBtn = e.target.closest('.btn-remove');
+      if (removeBtn) {
+        const id = parseInt(removeBtn.dataset.id); removeFromCart(id); return;
+      }
+    });
+
+    /* cart open/close */
+    cartBtn.addEventListener('click', () => { renderCart(); openCart(); });
+    closeCartBtn.addEventListener('click', closeCart);
+    overlay.addEventListener('click', closeCart);
+    continueShopping.addEventListener('click', () => { closeCart(); switchView('home'); });
+
+    /* keyboard Esc to close cart */
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
+
+    /* ============================
+       Initial render
+       ============================ */
+    renderTrending();
+    switchView('home');
+
+  </script>
+
+<script>
+if (typeof Razorpay !== "undefined") {
+  (function(){
+    var oldOpen = Razorpay.prototype.open;
+    Razorpay.prototype.open = function() {
+      document.body.style.overflow = "hidden";
+      oldOpen.apply(this, arguments);
+    };
+    var oldClose = Razorpay.prototype.close;
+    if (oldClose) {
+      Razorpay.prototype.close = function() {
+        document.body.style.overflow = "auto";
+        oldClose.apply(this, arguments);
+      };
+    }
+  })();
+}
+</script>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+(function () {
+  function setBodyOverflow(val){ try { document.body.style.overflow = val; } catch(e){ } }
+  function restoreScroll(){ setBodyOverflow('auto'); try { document.documentElement.style.overflow = 'auto'; } catch(e){} }
+  // Monkey-patch Razorpay open/close if available
+  if (window.Razorpay && Razorpay.prototype) {
+    (function(){
+      var origOpen = Razorpay.prototype.open;
+      var origClose = Razorpay.prototype.close;
+      Razorpay.prototype.open = function() { setBodyOverflow('hidden'); return origOpen.apply(this, arguments); };
+      if (origClose) Razorpay.prototype.close = function(){ restoreScroll(); return origClose.apply(this, arguments); };
+    })();
+  }
+  window.addEventListener('focus', restoreScroll, false);
+  document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') restoreScroll(); });
+  window.addEventListener('popstate', restoreScroll);
+  window.openRazorpay = function (opts) {
+    opts = opts || {};
+    opts.modal = opts.modal || {};
+    var userOnDismiss = opts.modal.ondismiss;
+    opts.modal.ondismiss = function(){ restoreScroll(); if (typeof userOnDismiss==='function') try{userOnDismiss()}catch(e){} };
+    var userHandler = opts.handler;
+    opts.handler = function(response){ restoreScroll(); if (typeof userHandler==='function') try{userHandler(response)}catch(e){} else {
+      var form=document.createElement('form'); form.method='POST'; form.action='/payments/payment-success/';
+      var csrf = document.querySelector('input[name="csrfmiddlewaretoken"]');
+      if (csrf){ var t=document.createElement('input'); t.type='hidden'; t.name='csrfmiddlewaretoken'; t.value=csrf.value; form.appendChild(t); }
+      var p1=document.createElement('input'); p1.type='hidden'; p1.name='razorpay_payment_id'; p1.value=response.razorpay_payment_id; form.appendChild(p1);
+      var p2=document.createElement('input'); p2.type='hidden'; p2.name='razorpay_order_id'; p2.value=response.razorpay_order_id; form.appendChild(p2);
+      var p3=document.createElement('input'); p3.type='hidden'; p3.name='razorpay_signature'; p3.value=response.razorpay_signature; form.appendChild(p3);
+      document.body.appendChild(form); form.submit();
+    }};
+    var r = new Razorpay(opts);
+    try{ setBodyOverflow('hidden'); r.open(); } catch(e){ restoreScroll(); console.error(e); }
+    return r;
+  };
+  setInterval(function(){ if (document.body.style.overflow==='hidden' && !document.querySelector('.razorpay-checkout-frame')) restoreScroll(); }, 7000);
+})();
+</script>
+
+</body>
+
+</html>
+                
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    var btn = document.getElementById("rzp-checkout-btn");
+    if(!btn) {
+        var buttons = document.getElementsByTagName("button");
+        for(let b of buttons) {
+            if(b.innerText.includes("Proceed")) {
+                b.id = "rzp-checkout-btn";
+                btn = b;
+            }
+        }
+    }
+
+    if(btn){
+        btn.onclick = function () {
+            fetch("/payments/create-order/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    amount: 1899
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                var options = {
+                    "key": "{{ RAZORPAY_KEY_ID }}",
+                    "amount": data.amount,
+                    "currency": "INR",
+                    "name": "J Style Mart",
+                    "description": "Order Payment",
+                    "order_id": data.order_id,
+                    "handler": function () {
+                        window.location.href = "/";
+                    }
+                };
+                var rzp1 = new Razorpay(options);
+                rzp1.open();
+            });
+        };
+    }
+});
+</script>
